@@ -1145,9 +1145,50 @@ npm run preview  # 本地预览
 3. **社区功能**: 作品分享平台
 4. **教育版本**: 配套教学材料
 
----
+## 项目结构
 
-## 快速开始
+```
+blockcode/
+├── README.md           # 项目总览
+├── webui/             # Vue 3 Web界面
+│   ├── src/
+│   │   ├── views/
+│   │   │   └── Home.vue    # 主界面(图标式编程)
+│   │   ├── composables/
+│   │   │   └── useESP32Serial.ts  # 串口通信
+│   │   └── ...
+│   ├── package.json
+│   ├── start.sh       # 启动脚本(macOS/Linux)
+│   ├── start.bat      # 启动脚本(Windows)
+│   └── README.md
+└── esp32/             # ESP32-S3固件代码(待实现)
+    ├── src/
+    └── platformio.ini
+```
+
+### Web界面启动
+
+进入webui目录并启动开发服务器：
+
+```bash
+cd webui
+
+# 方式1: 使用启动脚本 (推荐)
+# macOS/Linux:
+./start.sh
+# Windows:
+start.bat
+
+# 方式2: 手动启动
+npm install
+npm run dev
+```
+
+启动后访问: http://localhost:3000
+
+**浏览器要求**: Chrome 89+ 或 Edge 89+ (支持Web Serial API)
+
+### ESP32-S3固件
 
 详细的实现步骤和代码示例将在各个阶段的具体文档中提供。
 
